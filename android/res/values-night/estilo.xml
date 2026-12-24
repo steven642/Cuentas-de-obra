@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Obra" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/obra</item>
+        <item name="android:colorAccent">#9db4ff</item>
+        <item name="android:windowBackground">@drawable/entrada</item>
+        <item name="android:statusBarColor">#171615</item>
+        <item name="android:navigationBarColor">#171615</item>
+    </style>
+</resources>

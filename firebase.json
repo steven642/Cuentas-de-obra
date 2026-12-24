@@ -1,0 +1,1 @@
+{"firestore":{"rules":"firestore.rules"},"hosting":{"public":"publico","ignore":[".*"],"headers":[{"source":"/sw.js","headers":[{"key":"Cache-Control","value":"no-cache"}]}]},"emulators":{"firestore":{"port":8080},"auth":{"port":9099}}}

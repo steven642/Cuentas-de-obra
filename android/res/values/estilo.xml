@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obra">#ff6a2b</color>
+    <style name="Obra" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/obra</item>
+        <item name="android:colorAccent">#1546d6</item>
+        <item name="android:windowBackground">@drawable/entrada</item>
+        <item name="android:statusBarColor">#ffffff</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

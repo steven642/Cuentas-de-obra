@@ -1,0 +1,15 @@
+CUENTAS DE OBRA: PROGRAMAS Y LETRAS DE USO LIBRE QUE USA
+
+1. PP-OCRv6 tiny (lector de recibos: det.onnx, rec.onnx y letras.json, sin cambios)
+   PaddlePaddle / PaddleOCR - Apache License 2.0 - https://github.com/PaddlePaddle/PaddleOCR
+2. ONNX Runtime Web 1.31.1 (hace funcionar el lector en el equipo)
+   Copyright (c) Microsoft Corporation - MIT - https://github.com/microsoft/onnxruntime
+3. ExcelJS 4.4.0 (arma el archivo de Excel)
+   Copyright (c) 2014-2019 Guyon Roche - MIT - https://github.com/exceljs/exceljs
+4. Firebase JS SDK (solo si se activa la nube)
+   Google LLC - Apache License 2.0 - https://github.com/firebase/firebase-js-sdk
+   Las notas de sus piezas estan en nube.js.LEGAL.txt
+5. Barlow y Barlow Semi Condensed (letras)
+   Copyright 2017 The Barlow Project Authors - SIL Open Font License 1.1 - https://github.com/jpt/barlow
+
+A continuacion va el texto completo de cada licencia.

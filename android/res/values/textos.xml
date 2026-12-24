@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre">Cuentas de obra</string>
+    <string name="traer">Traer a Cuentas de obra</string>
+    <string name="enviar">Enviar</string>
+    <string name="habla">Di qué se compró, cuánto y a qué precio</string>
+    <string name="escogefoto">Escoge la foto</string>
+    <string name="escogecopia">Escoge la copia</string>
+    <string name="guardado">Archivo guardado</string>
+    <string name="noguardado">No se pudo guardar el archivo</string>
+    <string name="noabre">Ese archivo no se pudo abrir</string>
+    <string name="nada">Este celular no tiene una aplicación para hacer eso</string>
+    <string name="sinweb">Para abrir las cuentas, actualiza Android System WebView en Play Store y vuelve a entrar. Tus cuentas siguen guardadas.</string>
+    <string name="viejo">Falta una actualización</string>
+    <string name="viejo2">Este celular usa una versión vieja de Android System WebView y algunas partes pueden fallar. Actualízala en Play Store; es gratis.</string>
+    <string name="actualizar">Actualizar</string>
+    <string name="luego">Ahora no</string>
+</resources>

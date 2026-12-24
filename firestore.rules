@@ -1,0 +1,79 @@
+rules_version = '2';
+// Cuentas de obra. Cada grupo de cuentas ("espacio") solo lo ven las personas que están en él.
+// Papeles: 'dueno' (todo), 'editor' (anota y corrige), 'mirar' (solo ve).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function entro() { return request.auth != null; }
+    function yo() { return request.auth.uid; }
+    function rol(e) { return get(/databases/$(db)/documents/espacios/$(e)/personas/$(yo())).data.rol; }
+    function ve(e) { return entro() && rol(e) in ['dueno', 'editor', 'mirar']; }
+    function anota(e) { return entro() && rol(e) in ['dueno', 'editor']; }
+    function manda(e) { return entro() && rol(e) == 'dueno'; }
+    function corto(t) { return t is string && t.size() <= 80; }
+
+    match /usuarios/{u} {
+      allow read, delete: if entro() && yo() == u;
+      allow create, update: if entro() && yo() == u
+        && request.resource.data.keys().hasOnly(['actual', 'espacios', 'ia', 'creado']);
+    }
+
+    match /espacios/{e} {
+      allow get: if ve(e);
+      allow create: if entro()
+        && request.resource.data.keys().hasOnly(['nombre', 'dueno', 'creado'])
+        && corto(request.resource.data.nombre)
+        && request.resource.data.dueno == yo();
+      allow update: if manda(e)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre'])
+        && corto(request.resource.data.nombre);
+      allow delete: if manda(e);
+
+      match /personas/{p} {
+        function nueva() { return request.resource.data; }
+        function ficha() { return nueva().keys().hasOnly(['rol', 'nombre', 'codigo', 'desde']) && corto(nueva().nombre); }
+        function estrena() {
+          return nueva().rol == 'dueno'
+            && !exists(/databases/$(db)/documents/espacios/$(e))
+            && getAfter(/databases/$(db)/documents/espacios/$(e)).data.dueno == yo();
+        }
+        function invitada() {
+          let i = get(/databases/$(db)/documents/invitaciones/$(nueva().codigo)).data;
+          return i.espacio == e && i.rol == nueva().rol && i.vence > request.time;
+        }
+        allow read: if ve(e);
+        // Nadie agrega a otra persona: cada quien entra por sí mismo, con un código vigente.
+        allow create: if entro() && yo() == p && ficha() && (estrena() || invitada());
+        // Cada quien cambia su nombre; el dueño cambia el papel de los demás, nunca el suyo.
+        allow update: if entro() && ficha() && (
+          (yo() == p && nueva().diff(resource.data).affectedKeys().hasOnly(['nombre']))
+          || (yo() != p && manda(e) && nueva().diff(resource.data).affectedKeys().hasOnly(['rol']) && nueva().rol in ['editor', 'mirar']));
+        allow delete: if entro() && (
+          (yo() == p && resource.data.rol != 'dueno')
+          || (yo() != p && manda(e))
+          || (yo() == p && !existsAfter(/databases/$(db)/documents/espacios/$(e))));
+      }
+
+      match /{parte}/{id} {
+        function conocida() { return parte in ['obras', 'gastos', 'contratos', 'usos', 'trabajadores', 'asistencia', 'diario', 'aprendido', 'lecturas', 'fotos', 'historial']; }
+        allow read: if conocida() && ve(e);
+        allow create: if conocida() && anota(e);
+        // El historial no se corrige ni se borra: solo desaparece si el dueño elimina todas las cuentas.
+        allow update: if conocida() && parte != 'historial' && anota(e);
+        allow delete: if conocida() && (parte == 'historial' ? manda(e) : anota(e));
+      }
+    }
+
+    match /invitaciones/{c} {
+      allow get: if entro();
+      allow list: if entro() && resource.data.dueno == yo();
+      allow create: if entro() && c.size() >= 10
+        && request.resource.data.keys().hasOnly(['espacio', 'dueno', 'nombre', 'rol', 'vence', 'de'])
+        && request.resource.data.dueno == yo()
+        && request.resource.data.rol in ['editor', 'mirar']
+        && request.resource.data.vence is timestamp
+        && request.resource.data.vence < request.time + duration.value(8, 'd')
+        && manda(request.resource.data.espacio);
+      allow delete: if entro() && resource.data.dueno == yo();
+    }
+  }
+}

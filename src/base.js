@@ -78,7 +78,7 @@ async function limpiaEquipo(){ try{ An?.olvida?.() }catch{} try{ L?.cierra(); aw
 async function copiaSola(){ if(!An?.auto||!nube.app||!L||!L.cuantos('gastos')) return; const h=new Date().toDateString(); if(LS.get('auto')===h) return; try{ const o=await nube.app.datosCopia(); const id=await aAndroid('copia-automatica-'+['domingo','lunes','martes','miercoles','jueves','viernes','sabado'][new Date().getDay()]+'.json',new Blob([JSON.stringify(o)],{type:'application/json'})); if(An.auto(id)==='ok') LS.set('auto',h) }catch{} }
 
 // Con wifi se deja bajado el lector de recibos, para que la primera foto ya funcione sin internet
-function bajaLector(){ const c=navigator.connection; if(An||!navigator.serviceWorker?.controller||C.lector===false||c?.saveData||navigator.onLine===false||(c?.type&&c.type!=='unknown'?!['wifi','ethernet'].includes(c.type):movil)) return; (async()=>{ for(const f of ['ort.js','ort.mjs','letras.json','det.onnx','rec.onnx','cifras.onnx','ort.wasm']) await (await fetch('lector/'+f)).arrayBuffer() })().catch(()=>{}) }
+function bajaLector(){ const c=navigator.connection; if(An||!navigator.serviceWorker?.controller||C.lector===false||c?.saveData||navigator.onLine===false||(c?.type&&c.type!=='unknown'?!['wifi','ethernet'].includes(c.type):movil)) return; (async()=>{ for(const f of ['ort.js','ort.mjs','letras.json','det.onnx','rec.onnx','mano.onnx','cifras.onnx','ort.wasm']) await (await fetch('lector/'+f)).arrayBuffer() })().catch(()=>{}) }
 
 // ---------- Panel de personas y cuenta, dentro de Ayuda ----------
 const repinta=()=>document.querySelectorAll('obra-personas').forEach(x=>x.pinta());

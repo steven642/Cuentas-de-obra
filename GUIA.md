@@ -24,7 +24,7 @@ https://steven642.github.io/Cuentas-de-obra/
 - **Android (Chrome):** menú ⋮, Instalar aplicación.
 - **Computador (Chrome o Edge):** icono de instalar en la barra de dirección.
 
-Ábrela la primera vez con wifi: baja el lector de recibos (unos 21 MB) y después lee sin internet. No borres los datos de navegación de esa página, porque ahí están las cuentas.
+Ábrela la primera vez con wifi: baja el lector de recibos (unos 22 MB) y después lee sin internet. No borres los datos de navegación de esa página, porque ahí están las cuentas.
 
 ## 3. El primer día
 

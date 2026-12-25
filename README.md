@@ -10,7 +10,7 @@ Aplicación para llevar los costos y las cantidades de una obra: foto al recibo,
 - **Android (Chrome):** abre la dirección, toca el menú ⋮ y luego **Instalar aplicación**.
 - **Computador (Chrome o Edge):** abre la dirección y toca el icono de instalar en la barra.
 
-La primera vez necesita internet para bajar el lector de recibos (unos 21 MB). Después funciona sin conexión.
+La primera vez necesita internet para bajar el lector de recibos (unos 22 MB). Después funciona sin conexión.
 
 ## Qué hace
 

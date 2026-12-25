@@ -2,7 +2,7 @@
 const V='obra-__V__', VL='lector-__VL__', F=__F__;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('obra-')&&x!==V||x.startsWith('lector-')&&x!==VL).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{ const u=new URL(e.request.url); if(u.origin!==location.origin||u.pathname.startsWith('/__/')) return;
+self.addEventListener('fetch',e=>{ const u=new URL(e.request.url); if(u.origin!==location.origin||u.pathname.startsWith('/__/')||u.pathname.endsWith('.apk')) return;
  // Un recibo o una copia que otra aplicación comparte con esta
  if(e.request.method==='POST'&&u.pathname.endsWith('/recibe')) return e.respondWith((async()=>{ try{ const d=await e.request.formData(), c=await caches.open('entra'); let i=0; for(const f of d.getAll('archivo')) if(f&&f.size) await c.put('entra-'+(i++),new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-nombre':encodeURIComponent(f.name||'archivo')}})) }catch{} return Response.redirect('./#entra',303) })());
  if(e.request.method!=='GET') return;

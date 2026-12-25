@@ -8,6 +8,7 @@ Aplicación para llevar los costos y las cantidades de una obra: foto al recibo,
 
 - **iPhone (Safari):** abre la dirección, toca Compartir y luego **Agregar a inicio**.
 - **Android (Chrome):** abre la dirección, toca el menú ⋮ y luego **Instalar aplicación**.
+- **Android, con el archivo APK:** [descárgalo](https://steven642.github.io/Cuentas-de-obra/Cuentas-de-obra.apk) y tócalo para instalar. En cada celular usa solo una: la página o el APK, porque no comparten las cuentas.
 - **Computador (Chrome o Edge):** abre la dirección y toca el icono de instalar en la barra.
 
 La primera vez necesita internet para bajar el lector de recibos (unos 22 MB). Después funciona sin conexión.

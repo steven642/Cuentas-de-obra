@@ -6,7 +6,8 @@ En cada celular usa **una sola**: la aplicación de Android o la página. No com
 
 ## 1. Instalar en Android
 
-1. Envía el archivo `Cuentas-de-obra.apk` al celular (WhatsApp, cable o Drive) y tócalo.
+1. Abre en el celular este enlace y toca el archivo descargado: https://steven642.github.io/Cuentas-de-obra/Cuentas-de-obra.apk
+   También puedes enviar el archivo `Cuentas-de-obra.apk` por WhatsApp, cable o Drive.
 2. Android pregunta si permites instalar desde esa aplicación. Acepta y toca **Instalar**.
 3. Si Play Protect dice que no conoce la aplicación, es porque no viene de la tienda. No lo apagues: abre los detalles e instala de todas formas.
 

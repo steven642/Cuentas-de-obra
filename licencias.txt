@@ -14,6 +14,10 @@ CUENTAS DE OBRA: PROGRAMAS Y LETRAS DE USO LIBRE QUE USA
 6. Lector de numeros escritos a mano (cifras.onnx), hecho para esta aplicacion
    Aprendio con las cifras de la base MNIST: Yann LeCun y Corinna Cortes - Creative Commons Attribution-Share Alike 3.0
    https://creativecommons.org/licenses/by-sa/3.0/ - y con renglones fabricados con letras de uso libre (SIL Open Font License)
+7. Lector de letra a mano (mano.onnx)
+   Es el lector de PP-OCRv6 tiny (rec.onnx, PaddlePaddle / PaddleOCR, Apache License 2.0) CAMBIADO para esta aplicacion:
+   solo conoce las letras y signos del espanol y se siguio entrenando con renglones fabricados con letras de uso libre
+   (SIL Open Font License y Apache License 2.0) y con las cifras de la base MNIST (Creative Commons Attribution-Share Alike 3.0)
 
 A continuacion va el texto completo de cada licencia.
 

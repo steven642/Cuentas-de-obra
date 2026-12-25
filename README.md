@@ -16,6 +16,8 @@ La primera vez necesita internet para bajar el lector de recibos (unos 21 MB). D
 
 - Lee recibos dentro del equipo, sin enviar la foto a nadie, y pide confirmar cada precio antes de guardar.
 - Separa gastos por tipo, parte de la obra y acabado. Avisa cuando el presupuesto llega al 85 %.
+- Cada gasto lleva quién lo pidió, quién lo anotó, la hora y la foto. Los que pasan de un tope necesitan un PIN o quedan por aprobar.
+- Si en un día, semana, quincena o mes se gasta más de lo fijado, arma un informe para enviar.
 - Lleva bodega, asistencia, adelantos, nómina, contratos y diario de obra.
 - Saca Excel con fórmulas, resumen en PDF y copias de seguridad.
 

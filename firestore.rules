@@ -54,12 +54,13 @@ service cloud.firestore {
       }
 
       match /{parte}/{id} {
-        function conocida() { return parte in ['obras', 'gastos', 'contratos', 'usos', 'trabajadores', 'asistencia', 'diario', 'aprendido', 'lecturas', 'fotos', 'historial']; }
+        function conocida() { return parte in ['obras', 'gastos', 'contratos', 'usos', 'trabajadores', 'asistencia', 'diario', 'aprendido', 'lecturas', 'fotos', 'historial', 'peticiones', 'informes', 'control']; }
         allow read: if conocida() && ve(e);
-        allow create: if conocida() && anota(e);
+        // Los topes y el PIN ('control') solo los cambia el dueño.
+        allow create: if conocida() && (parte == 'control' ? manda(e) : anota(e));
         // El historial no se corrige ni se borra: solo desaparece si el dueño elimina todas las cuentas.
-        allow update: if conocida() && parte != 'historial' && anota(e);
-        allow delete: if conocida() && (parte == 'historial' ? manda(e) : anota(e));
+        allow update: if conocida() && parte != 'historial' && (parte == 'control' ? manda(e) : anota(e));
+        allow delete: if conocida() && (parte in ['historial', 'control'] ? manda(e) : anota(e));
       }
     }
 

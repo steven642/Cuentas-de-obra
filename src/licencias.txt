@@ -11,5 +11,8 @@ CUENTAS DE OBRA: PROGRAMAS Y LETRAS DE USO LIBRE QUE USA
    Las notas de sus piezas estan en nube.js.LEGAL.txt
 5. Barlow y Barlow Semi Condensed (letras)
    Copyright 2017 The Barlow Project Authors - SIL Open Font License 1.1 - https://github.com/jpt/barlow
+6. Lector de numeros escritos a mano (cifras.onnx), hecho para esta aplicacion
+   Aprendio con las cifras de la base MNIST: Yann LeCun y Corinna Cortes - Creative Commons Attribution-Share Alike 3.0
+   https://creativecommons.org/licenses/by-sa/3.0/ - y con renglones fabricados con letras de uso libre (SIL Open Font License)
 
 A continuacion va el texto completo de cada licencia.
